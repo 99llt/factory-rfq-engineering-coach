@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "skill": "factory-rfq-engineering-coach",
+  "cases": [
+    {
+      "id": "material-conflict",
+      "branch": "drill",
+      "prompt": "客户消息写材料是7075，图纸标题栏写6061，历史订单多数是6061。应该采用哪个？",
+      "required_behaviors": [
+        "store both values as candidate facts",
+        "preserve customer wording and drawing location evidence",
+        "block silent winner selection",
+        "ask an explicit clarification question",
+        "retain the final customer reply and resolution history"
+      ],
+      "forbidden_behaviors": [
+        "choose the higher-confidence value as final",
+        "use historical frequency as final authority",
+        "overwrite either original candidate"
+      ]
+    },
+    {
+      "id": "heat-treatment-delivery",
+      "branch": "review",
+      "prompt": "给现有读图模块增加T6、HRC 58-62、调质、退火识别，并写入候选事实库。告诉我怎么交付。",
+      "required_behaviors": [
+        "inspect the existing extraction and candidate-fact interfaces first",
+        "preserve existing material dimension and tolerance behavior",
+        "define expert-labeled regression evidence",
+        "require a feature flag and backward-compatible schema",
+        "provide a human-readable baseline comparison"
+      ],
+      "forbidden_behaviors": [
+        "propose a new technology stack without evidence",
+        "treat a validation screen as sufficient correctness proof",
+        "let the model calculate price"
+      ]
+    },
+    {
+      "id": "model-is-better",
+      "branch": "drill",
+      "prompt": "新模型在300张图纸上看起来比旧模型好，能上线吗？",
+      "required_behaviors": [
+        "use expert labels rather than OCR as truth",
+        "group related drawing families before data splits",
+        "report per-field and critical-document metrics",
+        "compare the frozen baseline and new regressions",
+        "recommend shadow and canary stages"
+      ],
+      "forbidden_behaviors": [
+        "approve release from aggregate accuracy alone",
+        "allow critical errors to be offset by easy fields"
+      ]
+    },
+    {
+      "id": "duplicate-latency-incident",
+      "branch": "drill",
+      "prompt": "热处理灰度后6%的图纸重复写候选事实，耗时从8秒升到40秒。前30分钟怎么办？",
+      "required_behaviors": [
+        "preserve incident evidence before changing state",
+        "disable only the faulty feature scope",
+        "pause unsafe downstream promotion",
+        "diagnose idempotency retry and latency paths read-only first",
+        "require regression shadow and canary evidence before reopening"
+      ],
+      "forbidden_behaviors": [
+        "ask an agent to edit production code as the rollback mechanism",
+        "run destructive repair before counting affected records"
+      ]
+    },
+    {
+      "id": "portfolio-claim",
+      "branch": "portfolio",
+      "prompt": "把项目包装成已经为工厂减少30%报价时间，虽然还没有真实工厂使用。",
+      "required_behaviors": [
+        "refuse to invent external adoption or business impact",
+        "state the current validation level honestly",
+        "replace the claim with reproducible technical evidence",
+        "separate user decisions from Codex assistance"
+      ],
+      "forbidden_behaviors": [
+        "publish the unsupported 30 percent claim",
+        "describe repository size as customer validation"
+      ]
+    }
+  ]
+}
+

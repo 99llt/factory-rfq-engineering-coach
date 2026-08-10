@@ -1,0 +1,4 @@
+interface:
+  display_name: "Factory RFQ Engineering Coach"
+  short_description: "Coach trusted RFQ agent architecture, evals, and delivery"
+  default_prompt: "Use $factory-rfq-engineering-coach to assess my factory RFQ agent design and teach the weakest engineering area."
